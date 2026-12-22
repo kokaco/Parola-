@@ -1,0 +1,128 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Parola – Italiaans leren</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF1DC;color:#3A2218;font:17px/1.45 Nunito,sans-serif}
+main{max-width:420px;margin:auto;padding:24px 20px 40px;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:36px;line-height:1.15}
+button,select,textarea{font:700 17px Nunito,sans-serif;border-radius:16px;border:2px solid #B5411F;background:#fff;color:#B5411F;padding:12px;min-height:52px}
+button.on{background:#B5411F;color:#fff}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.box{background:#fff;border-radius:16px;padding:14px 16px}.sun{background:#FFE29A;text-align:center}
+.pic{background:#FFD08A;border-radius:24px;text-align:center;font-size:96px;padding:20px}
+b.n{display:block;font-size:28px;color:#B5411F}
+</style></head><body><main id="app"></main>
+<script>
+const DATA={
+"Begroeten":`👋|ciao|hallo, doei|Ciao, come va?|Hoi, hoe gaat het?|Ciao Marco!|Hallo Marco!
+🌅|il buongiorno|de goedemorgen|Giorno!|Morgen!|Buongiorno, signora.|Goedemorgen, mevrouw.
+🌙|la buonanotte|de welterusten|Notte!|Trusten!|Buonanotte a tutti.|Welterusten allemaal.
+🙏|grazie|dank je|Grazie mille!|Heel erg bedankt!|Grazie per l’aiuto.|Bedankt voor de hulp.
+🤲|prego|graag gedaan|Figurati!|Geen dank!|Prego, si accomodi.|Gaat uw gang, neem plaats.
+🥺|per favore|alsjeblieft|Dai, per favore!|Toe, alsjeblieft!|Un momento, per favore.|Een moment, alstublieft.
+🙇|scusa|sorry|Scusami!|Sorry hoor!|Scusa il ritardo.|Sorry dat ik te laat ben.
+👍|sì|ja|Certo!|Zeker!|Sì, volentieri.|Ja, graag.
+👎|no|nee|Macché!|Welnee!|No, grazie.|Nee, dank je.
+🤝|il piacere|het genoegen|Piacere!|Aangenaam!|È un piacere conoscerti.|Leuk je te leren kennen.
+👤|il nome|de naam|Come ti chiami?|Hoe heet je?|Il mio nome è Anna.|Mijn naam is Anna.
+🔜|a presto|tot gauw|Ci vediamo!|Tot ziens!|A presto, Luca!|Tot gauw, Luca!`,
+"Restaurant":`☕|il caffè|de koffie|Un caffè, grazie!|Een espresso, graag!|Prendiamo un caffè?|Zullen we koffie drinken?
+💧|l’acqua|het water|Un po’ d’acqua?|Een beetje water?|Vorrei dell’acqua.|Ik wil graag water.
+🍞|il pane|het brood|Ci porta del pane?|Brengt u wat brood?|Il pane è fresco.|Het brood is vers.
+🍷|il vino|de wijn|Un bicchiere di rosso.|Een glas rood.|Il vino è buono.|De wijn is lekker.
+🍺|la birra|het bier|Una birretta?|Een biertje?|Una birra media, per favore.|Een middelgroot bier, graag.
+🧾|il conto|de rekening|Il conto, grazie!|De rekening, graag!|Ci porta il conto?|Brengt u de rekening?
+🪑|il tavolo|de tafel|Un tavolo per due.|Een tafel voor twee.|Il tavolo è libero?|Is de tafel vrij?
+📖|il menù|de menukaart|Il menù, per favore.|De kaart, graag.|Posso vedere il menù?|Mag ik de kaart zien?
+🍕|la pizza|de pizza|Una margherita!|Een margherita!|La pizza è calda.|De pizza is warm.
+🍨|il gelato|het ijs|Un gelatino?|Een ijsje?|Vorrei un gelato.|Ik wil graag een ijsje.
+😋|buono|lekker|Buonissimo!|Heerlijk!|Questo piatto è buono.|Dit gerecht is lekker.
+🍽️|la fame|de honger|Che fame!|Wat een honger!|Ho molta fame.|Ik heb veel honger.`,
+"Winkel":`🏪|il negozio|de winkel|Faccio un salto in negozio.|Ik wip even de winkel in.|Il negozio è aperto.|De winkel is open.
+💶|il prezzo|de prijs|Quanto viene?|Wat kost het?|Il prezzo è giusto.|De prijs is goed.
+💸|caro|duur|Che caro!|Wat duur!|Questo è troppo caro.|Dit is te duur.
+💳|la carta|de pinpas|Carta, va bene?|Pinnen, kan dat?|Pago con la carta.|Ik betaal met de kaart.
+🪙|i contanti|het contante geld|Solo contanti?|Alleen contant?|Non ho contanti.|Ik heb geen contant geld.
+🛍️|la borsa|de tas|Una busta, grazie.|Een tasje, graag.|La borsa è pesante.|De tas is zwaar.
+👕|la maglietta|het T-shirt|Che bella maglietta!|Wat een leuk shirt!|Provo questa maglietta.|Ik pas dit shirt.
+👟|le scarpe|de schoenen|Belle scarpe!|Mooie schoenen!|Cerco le scarpe nere.|Ik zoek de zwarte schoenen.
+📏|la taglia|de maat|Che taglia porti?|Welke maat heb je?|Avete una taglia più grande?|Heeft u een grotere maat?
+🏷️|lo sconto|de korting|Mi fa uno sconto?|Krijg ik korting?|C’è uno sconto oggi.|Er is vandaag korting.
+🔓|aperto|open|Siete aperti?|Zijn jullie open?|È aperto la domenica.|Het is op zondag open.
+🔒|chiuso|gesloten|È tutto chiuso!|Alles is dicht!|Oggi è chiuso.|Vandaag is het gesloten.`,
+"Onderweg":`🚉|la stazione|het station|Dov’è la stazione?|Waar is het station?|La stazione è vicina.|Het station is dichtbij.
+🚆|il treno|de trein|Perdo il treno!|Ik mis de trein!|Il treno è in ritardo.|De trein is te laat.
+🚌|l’autobus|de bus|Arriva il bus!|Daar komt de bus!|Prendo l’autobus.|Ik neem de bus.
+🎫|il biglietto|het kaartje|Un biglietto, grazie.|Een kaartje, graag.|Dove compro il biglietto?|Waar koop ik een kaartje?
+🚗|la macchina|de auto|Vado in macchina.|Ik ga met de auto.|La macchina è rossa.|De auto is rood.
+🛣️|la strada|de weg|Che strada faccio?|Hoe moet ik rijden?|La strada è lunga.|De weg is lang.
+⬅️|a sinistra|naar links|Gira a sinistra!|Sla linksaf!|La banca è a sinistra.|De bank is links.
+➡️|a destra|naar rechts|Tutto a destra.|Helemaal rechts.|Giri a destra.|Ga rechtsaf.
+⬆️|dritto|rechtdoor|Sempre dritto!|Steeds rechtdoor!|Vada dritto.|Ga rechtdoor.
+🏨|l’albergo|het hotel|Che bell’albergo!|Wat een mooi hotel!|L’albergo è in centro.|Het hotel is in het centrum.
+🚻|il bagno|het toilet|Dov’è il bagno?|Waar is de wc?|Il bagno è in fondo.|Het toilet is achterin.
+🆘|l’aiuto|de hulp|Aiuto!|Help!|Ho bisogno di aiuto.|Ik heb hulp nodig.`};
+const W=[];for(const t in DATA)DATA[t].split('\n').forEach(l=>{const[e,it,nl,s,sn,z,zn]=l.split('|');W.push({t,e,it,nl,s,sn,z,zn})});
+const KEY='parola1',app=document.getElementById('app');
+const fresh=()=>({w:{},pts:0,streak:0,last:0,spare:0,perfect:0,days:{},n:5,t:'Begroeten'});
+const num=x=>Number(x)||0;
+function clean(o){const s=fresh();for(const k of['pts','streak','last','spare','perfect'])s[k]=num(o[k]);
+for(const i in o.w)if(W[i])s.w[i]={l:num(o.w[i].l),due:num(o.w[i].due)};
+for(const d in o.days)s.days[num(d)]=num(o.days[d]);s.n=o.n==10?10:5;if(DATA[o.t])s.t=o.t;return s}
+let S=fresh();try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function say(t){if(!window.speechSynthesis)return alert('Deze browser kan niet voorlezen.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='it-IT';u.rate=.85;speechSynthesis.speak(u)}
+function show(html){app.innerHTML=html;scrollTo(0,0)}
+const on=(id,f)=>document.getElementById(id).onclick=f;
+const stat=(n,l)=>`<div class="box sun"><b class="n">${n}</b>${l}</div>`;
+const dueList=()=>Object.keys(S.w).map(Number).filter(i=>S.w[i].due<=today());
+
+function home(){const alive=today()-S.last<=1||(today()-S.last==2&&S.spare>0);
+show(`<h1>Ciao!</h1><div class="row">${stat(alive?S.streak:0,'dagen op rij')}${stat('★ '+S.pts,'punten')}</div>
+<div>Thema</div><select id="th" aria-label="Thema">${Object.keys(DATA).map(t=>`<option ${t==S.t?'selected':''}>${t}</option>`).join('')}</select>
+<div>Hoeveel nieuwe woorden?</div><div class="row">${[5,10].map(n=>`<button id="n${n}" class="${S.n==n?'on':''}">${n} woorden</button>`).join('')}</div>
+<div class="box">Herhalen: ${dueList().length} woorden staan klaar. Reservedagen: ${S.spare}</div>
+<button id="go" class="on">Start de les</button><button id="pr">Mijn voortgang</button>`);
+document.getElementById('th').onchange=e=>{S.t=e.target.value;save()};
+[5,10].forEach(n=>on('n'+n,()=>{S.n=n;save();home()}));on('go',start);on('pr',progress)}
+
+let Q,R;
+function start(){const nieuw=W.map((w,i)=>i).filter(i=>W[i].t==S.t&&!S.w[i]).slice(0,S.n),oud=mix(dueList()).slice(0,10);
+if(!nieuw.length&&!oud.length){show(`<h1>Alles gedaan</h1><div class="box">Kies een ander thema of kom morgen terug om te herhalen.</div><button id="h" class="on">Terug naar start</button>`);return on('h',home)}
+R={};Q=nieuw.map(i=>({i,learn:1})).concat(mix(nieuw.concat(oud)).map(i=>({i})));next()}
+function next(){const q=Q.shift();if(!q)return finish();q.learn?card(q.i):quiz(q.i)}
+function card(i){const w=W[i];show(`<div>${w.t}: leer dit woord</div><div class="pic" aria-hidden="true">${w.e}</div><h1 lang="it">${w.it}</h1><div>${w.nl}</div>
+<div class="row"><button id="a">▶ Hoor het woord</button><button id="b">▶ Hoor de zin</button></div>
+<div class="box">Spreektaal<br><b lang="it">${w.s}</b><br>${w.sn}</div><div class="box">In een zin<br><b lang="it">${w.z}</b><br>${w.zn}</div>
+<button id="v" class="on">Volgende</button><button id="h">Stoppen</button>`);
+on('a',()=>say(w.it));on('b',()=>say(w.z));on('v',next);on('h',home)}
+function quiz(i){const w=W[i],type=Math.random()*(window.speechSynthesis?3:2)|0,key=type==1?'it':'nl';
+const opts=mix([i,...mix(W.map((x,j)=>j).filter(j=>j!=i&&W[j].t==w.t)).slice(0,2)]);
+show(`<div>${['Wat betekent dit?','Hoe zeg je dit in het Italiaans?','Luister: wat betekent dit?'][type]}</div>
+${type==2?'<button id="a">▶ Speel af</button>':`<h1>${type?w.nl:w.it}</h1>`}
+${opts.map(j=>`<button id="o${j}">${W[j][key]}</button>`).join('')}<div id="f" aria-live="polite"></div><button id="h">Stoppen</button>`);
+if(type==2){on('a',()=>say(w.it));say(w.it)}on('h',home);
+opts.forEach(j=>on('o'+j,()=>{const ok=j==i;opts.forEach(k=>document.getElementById('o'+k).disabled=true);
+if(!(i in R))R[i]=ok;if(!ok)Q.push({i,learn:1},{i});
+document.getElementById('f').innerHTML=`<div class="box">${ok?'✓ Goed!':'✕ Niet goed, je leert het zo opnieuw.'}<br><b>${w.it}</b> = ${w.nl}</div><br><button id="v" class="on" style="width:100%">Volgende</button>`;on('v',next)}))}
+function finish(){const d=today(),ids=Object.keys(R),good=ids.filter(i=>R[i]).length,all=good==ids.length;
+let pts=good*10+(ids.length-good)*3+(all?25:0);
+ids.forEach(i=>{const l=R[i]?(S.w[i]?.l||0)+1:0;S.w[i]={l,due:d+(R[i]?[1,3,7,14,30][Math.min(l-1,4)]:1)}});
+if(S.last!=d){const gap=d-S.last;if(gap==1)S.streak++;else if(gap==2&&S.spare){S.spare--;S.streak++}else S.streak=1;
+if(S.streak%7==0)S.spare=1;if(S.streak==3)pts+=30;S.last=d}
+if(all)S.perfect++;S.pts+=pts;S.days[d]=(S.days[d]||0)+ids.length;save();
+show(`<h1>${good} van ${ids.length} in één keer goed</h1><div class="box sun"><b class="n">★ +${pts}</b>punten</div>
+${ids.map(i=>`<div class="box"><b>${W[i].it}</b>, ${W[i].nl}<br>${R[i]?'✓ Geslaagd':'✕ Opnieuw geleerd, morgen weer'}</div>`).join('')}<button id="h" class="on">Terug naar start</button>`);on('h',home)}
+
+function progress(){const v=Object.values(S.w),m=v.filter(x=>x.l>=3).length,d=today();
+const aw=[['3 dagen op rij',S.streak>=3],['Weekheld: 7 dagen op rij',S.streak>=7],['In één keer goed',S.perfect>0],['Alle woorden geleerd',v.length==W.length]];
+show(`<h1>Voortgang</h1><div class="row">${stat(v.length,'geleerd')}${stat(m,'beheerst')}${stat(v.length-m,'oefenen')}</div>
+<div class="box">Woorden per dag<br>${[6,5,4,3,2,1,0].map(k=>`${k?k+' dagen geleden':'Vandaag'}: ${S.days[d-k]||0}`).join('<br>')}</div>
+${aw.map(([t,ok])=>`<div class="box">${ok?'★':'☆'} <b>${t}</b><br>${ok?'Behaald':'Nog niet'}</div>`).join('')}
+<div>Back-up: kopieer deze code, of plak een oude code en zet terug.</div><textarea id="c" rows="4" aria-label="Back-upcode">${btoa(JSON.stringify(S))}</textarea>
+<button id="r">Back-up terugzetten</button><button id="h" class="on">Terug naar start</button>`);
+on('h',home);on('r',()=>{try{const o=JSON.parse(atob(document.getElementById('c').value.trim()));if(!o.w)throw 0;S=clean(o);save();home()}catch(e){alert('Deze code klopt niet. Plak de hele code.')}})}
+home();
+</script></body></html>
