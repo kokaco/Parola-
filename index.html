@@ -63,6 +63,7 @@ const DATA={
 🚻|il bagno|het toilet|Dov’è il bagno?|Waar is de wc?|Il bagno è in fondo.|Het toilet is achterin.
 🆘|l’aiuto|de hulp|Aiuto!|Help!|Ho bisogno di aiuto.|Ik heb hulp nodig.`};
 const W=[];for(const t in DATA)DATA[t].split('\n').forEach(l=>{const[e,it,nl,s,sn,z,zn]=l.split('|');W.push({t,e,it,nl,s,sn,z,zn})});
+const UIT='TSJA-o,il boe-on-DZJOR-no,la boe-o-na-NOT-te,GRAT-sie-e,PRE-go,per fa-VO-re,SKOE-za,SIE,NO,il pja-TSJEE-re,il NO-me,a PRES-to,il kaf-FÈ,LAK-koe-a,il PA-ne,il VIE-no,la BIER-ra,il KON-to,il TA-vo-lo,il me-NOE,la PIT-tsa,il dzje-LA-to,boe-O-no,la FA-me,il ne-GOT-tsjo,il PRET-tso,KA-ro,la KAR-ta,ie kon-TAN-tie,la BOR-sa,la mal-JET-ta,le SKAR-pe,la TA-lja,lo SKON-to,a-PER-to,KJOE-zo,la stat-TSJO-ne,il TRE-no,LAU-to-boes,il bil-JET-to,la MAK-kie-na,la STRA-da,a sie-NIE-stra,a DES-tra,DRIT-to,lal-BER-go,il BAN-jo,la-JOE-to'.split(',');
 const KEY='parola1',app=document.getElementById('app');
 const fresh=()=>({w:{},pts:0,streak:0,last:0,spare:0,perfect:0,days:{},n:5,t:'Begroeten'});
 const num=x=>Number(x)||0;
@@ -88,23 +89,25 @@ show(`<h1>Ciao!</h1><div class="row">${stat(alive?S.streak:0,'dagen op rij')}${s
 document.getElementById('th').onchange=e=>{S.t=e.target.value;save()};
 [5,10].forEach(n=>on('n'+n,()=>{S.n=n;save();home()}));on('go',start);on('pr',progress)}
 
-let Q,R;
+let Q,R,H,cur;
 function start(){const nieuw=W.map((w,i)=>i).filter(i=>W[i].t==S.t&&!S.w[i]).slice(0,S.n),oud=mix(dueList()).slice(0,10);
 if(!nieuw.length&&!oud.length){show(`<h1>Alles gedaan</h1><div class="box">Kies een ander thema of kom morgen terug om te herhalen.</div><button id="h" class="on">Terug naar start</button>`);return on('h',home)}
-R={};Q=nieuw.map(i=>({i,learn:1})).concat(mix(nieuw.concat(oud)).map(i=>({i})));next()}
-function next(){const q=Q.shift();if(!q)return finish();q.learn?card(q.i):quiz(q.i)}
-function card(i){const w=W[i];show(`<div>${w.t}: leer dit woord</div><div class="pic" aria-hidden="true">${w.e}</div><h1 lang="it">${w.it}</h1><div>${w.nl}</div>
+R={};H=[];Q=nieuw.map(i=>({i,learn:1})).concat(mix(nieuw.concat(oud)).map(i=>({i})));next()}
+function next(){cur=Q.shift();if(!cur)return finish();draw()}
+function draw(){cur.learn?card(cur.i):quiz(cur.i)}
+function card(i,L,k){const w=W[i],old=!!L;if(!old){if(!H.includes(i))H.push(i);L=H.slice(0,H.indexOf(i));k=L.length}show(`<div>${w.t}: leer dit woord</div><div class="pic" aria-hidden="true">${w.e}</div><h1 lang="it">${w.it}</h1><div class="box sun">Zo lees je het: <b>${UIT[i]}</b></div><div>${w.nl}</div>
 <div class="row"><button id="a">▶ Hoor het woord</button><button id="b">▶ Hoor de zin</button></div>
-<div class="box">Spreektaal<br><b lang="it">${w.s}</b><br>${w.sn}</div><div class="box">In een zin<br><b lang="it">${w.z}</b><br>${w.zn}</div>
-<button id="v" class="on">Volgende</button><button id="h">Stoppen</button>`);
-on('a',()=>say(w.it));on('b',()=>say(w.z));on('v',next);on('h',home)}
+<div class="box">In een zin<br><b lang="it">${w.z}</b><br>${w.zn}</div>
+<div class="row">${k>0?'<button id="p">Vorige</button>':''}<button id="v" class="on">${old?'Terug naar de les':'Volgende'}</button></div><button id="h">Stoppen</button>`);if(k>0)on('p',()=>card(L[k-1],L,k-1));
+on('a',()=>say(w.it));on('b',()=>say(w.z));on('v',old?draw:next);on('h',home)}
 function quiz(i){const w=W[i],type=Math.random()*(window.speechSynthesis?3:2)|0,key=type==1?'it':'nl';
 const opts=mix([i,...mix(W.map((x,j)=>j).filter(j=>j!=i&&W[j].t==w.t)).slice(0,2)]);
 show(`<div>${['Wat betekent dit?','Hoe zeg je dit in het Italiaans?','Luister: wat betekent dit?'][type]}</div>
 ${type==2?'<button id="a">▶ Speel af</button>':`<h1>${type?w.nl:w.it}</h1>`}
-${opts.map(j=>`<button id="o${j}">${W[j][key]}</button>`).join('')}<div id="f" aria-live="polite"></div><button id="h">Stoppen</button>`);
+${opts.map(j=>`<button id="o${j}">${W[j][key]}</button>`).join('')}<div id="f" aria-live="polite"></div><button id="p">Vorige</button><button id="h">Stoppen</button>`);
+const L=H.filter(j=>j!=i),p=document.getElementById('p');p.hidden=!L.length;p.onclick=()=>card(L[L.length-1],L,L.length-1);
 if(type==2){on('a',()=>say(w.it));say(w.it)}on('h',home);
-opts.forEach(j=>on('o'+j,()=>{const ok=j==i;opts.forEach(k=>document.getElementById('o'+k).disabled=true);
+opts.forEach(j=>on('o'+j,()=>{const ok=j==i;p.hidden=true;opts.forEach(k=>document.getElementById('o'+k).disabled=true);
 if(!(i in R))R[i]=ok;if(!ok)Q.push({i,learn:1},{i});
 document.getElementById('f').innerHTML=`<div class="box">${ok?'✓ Goed!':'✕ Niet goed, je leert het zo opnieuw.'}<br><b>${w.it}</b> = ${w.nl}</div><br><button id="v" class="on" style="width:100%">Volgende</button>`;on('v',next)}))}
 function finish(){const d=today(),ids=Object.keys(R),good=ids.filter(i=>R[i]).length,all=good==ids.length;
